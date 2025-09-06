@@ -1,0 +1,2770 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Рахимова Асем Керимбаевна</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f8f7ff 0%, #f0edfc 100%);
+            color: #333;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header-content {
+            position: relative;
+            z-index: 10;
+            animation: fadeInUp 1.5s ease-out forwards;
+            opacity: 0;
+            transform: translateY(50px);
+        }
+
+        .language-switcher {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            display: flex;
+            gap: 15px;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            padding: 10px 15px;
+            border-radius: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+        .language-switcher:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-3px);
+        }
+
+        .language-flag {
+            height: 25px;
+            width: auto;             
+            aspect-ratio: 4 / 3;     
+            cursor: pointer;
+            border-radius: 5px;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border 0.3s ease;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+            border: 2px solid transparent;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .language-flag img {
+            width: 100%;
+            height: auto;
+            display: block;
+            object-fit: cover;
+            object-position: center center;
+        }
+        .language-flag:hover {
+            transform: scale(1.1);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        .language-flag.active {
+            transform: scale(1.15);
+        }
+
+        .atom-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            opacity: 0.2; 
+        }
+
+        .atom-background .nucleus {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, rgba(255,255,255,0.8) 0%, rgba(191, 191, 250, 0.8) 100%);
+            border-radius: 50%;
+            box-shadow: 0 0 50px rgba(255, 255, 255, 0.5);
+            z-index: 10;
+        }
+
+        .atom-background .orbit {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            border: 2px solid rgba(244, 243, 243, 0.28);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .atom-background .orbit-1 {
+            width: 70%;
+            height: 70%;
+            animation: rotate 25s linear infinite;
+        }
+
+        .atom-background .orbit-2 {
+            width: 50%;
+            height: 50%;
+            animation: rotate 20s linear infinite reverse;
+        }
+
+        .atom-background .orbit-3 {
+            width: 30%;
+            height: 30%;
+            animation: rotate 15s linear infinite;
+        }
+
+        .atom-background .electron {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 25px;
+            height: 25px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 50%;
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.8);
+        }
+        
+        .teacher-name {
+            font-size: 4.5rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 30px;
+            text-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            letter-spacing: 1.5px;
+        }
+        
+        .teacher-subtitle {
+            font-size: 1.8rem;
+            color: rgba(255, 255, 255, 0.9);
+            max-width: 800px;
+            margin: 0 auto 50px;
+            line-height: 1.6;
+            font-weight: 300;
+        }
+        
+        .about-section {
+            padding: 100px 0;
+            background-color: white;
+            position: relative;
+        }
+        
+        .about-container {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 50px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        
+        .about-text {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .section-title {
+            font-size: 2.5rem;
+            color: #6a11cb;
+            margin-bottom: 30px;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(to right, #6a11cb, #2575fc);
+            border-radius: 2px;
+        }
+        
+        .about-description {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: #444;
+            margin-bottom: 25px;
+        }
+        
+        .teacher-details {
+            list-style: none;
+            margin-top: 20px;
+        }
+        
+        .teacher-details li {
+            margin-bottom: 12px;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .teacher-details li i {
+            color: #6a11cb;
+            margin-right: 10px;
+            font-size: 1.2rem;
+        }
+        
+        .teacher-photo-container {
+            flex: 1;
+            max-width:350px;
+            min-width: 150px;
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(106, 17, 203, 0.2);
+            aspect-ratio: 3 / 4;
+        }
+        
+        .teacher-photo {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            background: linear-gradient(45deg, #6a11cb, #2575fc);
+            display: block;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 1.2rem;
+        }
+        
+        .achievements-section {
+            padding: 100px 0;
+            background: linear-gradient(to bottom, #f0edfc, #e6e3fa);
+        }
+        
+        .achievements-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .achievements-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .achievements-title .section-title::after {
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .achievements-carousel {
+            display: flex;
+            overflow-x: auto;
+            gap: 30px;
+            padding: 30px 10px;
+            scrollbar-width: thin;
+            scrollbar-color: #6a11cb #e6e3fa;
+            scroll-behavior: smooth;
+        }
+        
+        .achievements-carousel::-webkit-scrollbar {
+            height: 8px;
+        }
+        
+        .achievements-carousel::-webkit-scrollbar-track {
+            background: #e6e3fa;
+            border-radius: 4px;
+        }
+        
+        .achievements-carousel::-webkit-scrollbar-thumb {
+            background: linear-gradient(to right, #6a11cb, #2575fc);
+            border-radius: 4px;
+        }
+        
+        .achievement-card {
+            min-width: 300px;
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(106, 17, 203, 0.15);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            cursor: pointer;
+        }
+        
+        .achievement-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(106, 17, 203, 0.25);
+        }
+        
+        .achievement-image {
+            height: 200px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .achievement-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            transition: transform 0.5s ease;
+        }
+        
+        .achievement-card:hover .achievement-image img {
+            transform: scale(1.05);
+        }
+        
+        .achievement-text {
+            padding: 25px;
+            background: white;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .achievement-title {
+            font-size: 1.3rem;
+            color: #6a11cb;
+            margin-bottom: 10px;
+        }
+        
+        .achievement-description {
+            color: #555;
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+        .teacher-achievements-section {
+            padding: 100px 0;
+            background: linear-gradient(to bottom,rgb(234, 232, 251), #dcd8f8);
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            overflow-y: auto;
+            padding: 20px;
+        }
+        
+        .modal-content {
+            background: white;
+            max-width: 800px;
+            margin: 50px auto;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            position: relative;
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 2rem;
+            color: white;
+            background: rgba(106, 17, 203, 0.8);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 101;
+            transition: all 0.3s ease;
+        }
+        
+        .close-modal:hover {
+            transform: rotate(90deg);
+            background: rgba(255, 78, 123, 0.8);
+        }
+        
+        .modal-image {
+            height: 350px;
+            width: 100%;
+            overflow: hidden;
+        }
+        
+        .modal-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+        
+        .modal-text {
+            padding: 40px;
+        }
+        
+        .modal-title {
+            font-size: 2rem;
+            color: #6a11cb;
+            margin-bottom: 20px;
+        }
+        
+        .modal-date {
+            color: #777;
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            display: block;
+        }
+        
+        .modal-description {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #444;
+            /*margin-bottom: 30px;*/
+        }
+        
+        .doc-link {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            background: #f0edfc;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            text-decoration: none;
+            color: #444;
+            transition: all 0.3s ease;
+        }
+        
+        .doc-link:hover {
+            background: #6a11cb;
+            color: white;
+        }
+        
+        .doc-link i {
+            margin-right: 10px;
+            font-size: 1.2rem;
+        }
+        
+        .modal-docs p {
+            color: #777;
+            font-style: italic;
+            padding: 10px 0;
+        }
+
+        .atom-section {
+            padding: 150px 0;
+            background: white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .atom-container {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .atom-model {
+            width: 300px;
+            height: 300px;
+            margin: 60px auto;
+            position: relative;
+        }
+        
+        .nucleus {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #6a11cb, #2575fc);
+            border-radius: 50%;
+            box-shadow: 0 0 20px rgba(106, 17, 203, 0.5);
+            z-index: 10;
+        }
+        
+        .orbit {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            border: 2px solid rgba(106, 17, 203, 0.2);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+        }
+        
+        .orbit-1 {
+            width: 200px;
+            height: 200px;
+            animation: rotate 20s linear infinite;
+        }
+        
+        .orbit-2 {
+            width: 150px;
+            height: 150px;
+            animation: rotate 15s linear infinite reverse;
+        }
+        
+        .orbit-3 {
+            width: 100px;
+            height: 100px;
+            animation: rotate 10s linear infinite;
+        }
+        
+        .electron {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 15px;
+            height: 15px;
+            background: #ff4e7b;
+            border-radius: 50%;
+            box-shadow: 0 0 10px #ff4e7b;
+        }
+        
+        @keyframes rotate {
+            100% {
+                transform: translate(-50%, -50%) rotate(360deg);
+            }
+        }
+        
+        .atom-description {
+            max-width: 600px;
+            margin: 40px auto 0;
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: #444;
+        }
+        
+        footer {
+            background: linear-gradient(135deg, #2c0a5f 0%, #1a3c8f 100%);
+            color: white;
+            padding: 50px 0 30px;
+            text-align: center;
+        }
+        
+        .footer-content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .footer-title {
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+        
+        .contact-info {
+            font-size: 1.1rem;
+            margin: 25px 0;
+            line-height: 1.8;
+        }
+        
+        .copyright {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        
+        .animate-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .videos-section {
+            padding: 100px 0;
+            background: linear-gradient(135deg, #2c0a5f 0%, #1a3c8f 100%);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .videos-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .videos-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .videos-title .section-title {
+            color: white;
+        }
+
+        .videos-title .section-title::after {
+            background: linear-gradient(to right, #ff4e7b, #ff9a8b);
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .video-tiktok-container {
+            position: relative;
+            height: 80vh;
+            max-width: 100%;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+        }
+
+        .videos-carousel {
+            display: flex;
+            height: 100%;
+            transition: transform 0.8s ease;
+        }
+
+        .video-tiktok-item {
+            flex: 0 0 100%;
+            height: 100%;
+            position: relative;
+            opacity: 0;
+            transition: opacity 0.8s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+        }
+
+        .video-tiktok-item.active {
+            opacity: 1;
+        }
+
+        .video-player {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #000;
+        }
+
+        .video-player iframe {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .video-info {
+            position: relative;
+            z-index: 3;
+            padding: 30px;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+            color: white;
+        }
+
+        .video-title {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+        }
+
+        .video-description {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+
+        .video-indicator {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 12px;
+            z-index: 4;
+        }
+
+        .indicator-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .indicator-dot.active {
+            background: white;
+            transform: scale(1.3);
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+        }
+
+        .video-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            z-index: 5;
+            transition: all 0.3s ease;
+            opacity: 1;
+            transition: opacity 0.5s ease;
+        }
+
+        .video-nav:hover {
+            background: rgba(255, 255, 255, 0.6);
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .video-nav.prev {
+            left: 20px;
+        }
+
+        .video-nav.next {
+            right: 20px;
+        }
+
+        .video-nav i {
+            color: white;
+            font-size: 1.5rem;
+        }
+        .video-player iframe {
+            border: none !important;
+            outline: none !important;
+            box-shadow: none !important;
+        }
+        .video-tiktok-container:not(:hover) .video-nav {
+            opacity: 0;
+        }
+        .video-tiktok-container:not(:hover) .video-nav {
+            opacity: 0;
+            transition: opacity 0.5s ease 2s;
+        }
+        .videos-section2 {
+            padding: 100px 0;
+            background: white;
+            position: relative;
+        }
+        
+        .section-header2 {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .section-title2 {
+            font-size: 2.8rem;
+            color: #6a11cb;
+            margin-bottom: 20px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title2::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(to right, #6a11cb, #2575fc);
+            border-radius: 2px;
+        }
+        
+        .section-subtitle2 {
+            font-size: 1.4rem;
+            color: #555;
+            max-width: 700px;
+            margin: 30px auto 0;
+            line-height: 1.6;
+        }
+        
+        .videos-grid2 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            margin-top: 50px;
+        }
+        
+        .video-card2 {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(106, 17, 203, 0.15);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            position: relative;
+        }
+        
+        .video-card2:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 50px rgba(106, 17, 203, 0.25);
+        }
+        
+        .video-player2 {
+            position: relative;
+            width: 100%;
+            padding-top: 56.25%; 
+            background: #000;
+            overflow: hidden;
+        }
+        
+        .video-player2 iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .videos-section2 .section2-video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: contain; 
+            display: block;
+        }
+        
+        .video-info2 {
+            padding: 25px;
+        }
+        
+        .video-title2 {
+            font-size: 1.4rem;
+            color: #6a11cb;
+            margin-bottom: 15px;
+        }
+        
+        .video-description2 {
+            color: #555;
+            font-size: 1.05rem;
+            line-height: 1.7;
+            margin-bottom: 10px;
+        }
+        
+        .video-meta2 {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 1px solid #eee;
+            color: #777;
+            font-size: 0.95rem;
+        }
+        
+        .video-duration2 {
+            display: flex;
+            align-items: center;
+        }
+        
+        .video-duration2 i {
+            margin-right: 8px;
+            color: #6a11cb;
+        }
+        
+        .video-date2 {
+            display: flex;
+            align-items: center;
+        }
+        
+        .video-date2 i {
+            margin-right: 8px;
+            color: #6a11cb;
+        }
+        
+        .video-card2 {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        
+        .video-card2.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .social-section {
+            padding: 50px 0;
+            background: linear-gradient(135deg,rgb(64, 6, 125) 0%,rgb(12, 63, 151) 100%);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .social-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 20px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .social-title {
+            font-size: 2.5rem;
+            color: white;
+            margin-bottom: 20px;
+            text-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        .social-subtitle {
+            font-size: 1.3rem;
+            color: rgba(255, 255, 255, 0.9);
+            max-width: 600px;
+            margin: 0 auto 50px;
+            line-height: 1.6;
+            font-weight: 300;
+        }
+        
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            margin-top: 30px;
+        }
+        
+        .social-link {
+            display: block;
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .social-link::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, #6a11cb, #2575fc);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            z-index: 1;
+        }
+        
+        .social-link:hover {
+            transform: translateY(-10px) scale(1.1);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+        
+        .social-link:hover::before {
+            opacity: 0.9;
+        }
+        
+        .social-icon {
+            width: 70px;
+            height: 70px;
+            object-fit: contain;
+            z-index: 2;
+            transition: transform 0.4s ease;
+        }
+        
+        .social-link:hover .social-icon {
+            transform: scale(1.2);
+        }
+        
+        .social-atom {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 80%;
+            height: 80%;
+            transform: translate(-50%, -50%);
+            opacity: 0.1;
+        }
+        
+        .social-nucleus {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 60px;
+            height: 60px;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 50%;
+            box-shadow: 0 0 30px rgba(255, 255, 255, 0.33);
+            z-index: 1;
+        }
+        
+        .social-orbit {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            border: 2px solid rgba(255, 255, 255, 0.4);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+        }
+        
+        .social-orbit-1 {
+            width: 100%;
+            height: 100%;
+            animation: rotate 25s linear infinite;
+        }
+        
+        .social-orbit-2 {
+            width: 70%;
+            height: 70%;
+            animation: rotate 20s linear infinite reverse;
+        }
+        
+        .social-orbit-3 {
+            width: 40%;
+            height: 40%;
+            animation: rotate 15s linear infinite;
+        }
+        
+        .social-electron {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 20px;
+            background: rgb(255, 255, 255);
+            border-radius: 50%;
+            box-shadow: 0 0 15px rgb(255, 255, 255);
+        }
+        
+        @keyframes rotate {
+            100% {
+                transform: translate(-50%, -50%) rotate(360deg);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .social-title {
+                font-size: 2rem;
+            }
+            
+            .social-subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .social-icons {
+                gap: 30px;
+            }
+            
+            .social-link {
+                width: 100px;
+                height: 100px;
+            }
+            
+            .social-icon {
+                width: 60px;
+                height: 60px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .social-section {
+                padding: 50px 0;
+            }
+            
+            .social-title {
+                font-size: 1.8rem;
+            }
+            
+            .social-icons {
+                gap: 20px;
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .social-link {
+                width: 120px;
+                height: 120px;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .videos-grid2 {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .videos-grid2 > div:last-child {
+                grid-column: span 2;
+                max-width: 450px;
+                margin: 0 auto;
+            }
+            .language-flag { width: 35px; }
+        }
+        
+        @media (max-width: 768px) {
+            .videos-grid2 {
+                grid-template-columns: 1fr;
+                max-width: 390px;
+                margin: 0 auto;
+            }
+            
+            .videos-grid2 > div:last-child {
+                grid-column: span 1;
+            }
+            
+            .section-title2 {
+                font-size: 2.4rem;
+            }
+            
+            .section-subtitle2 {
+                font-size: 1.2rem;
+            }
+            .language-switcher {
+                top: 20px;
+                right: 20px;
+                gap: 10px;
+                padding: 8px 12px;
+            }
+            .language-flag { width: 30px; }
+        }
+        
+        @media (max-width: 480px) {
+            .section-title2 {
+                font-size: 2rem;
+            }
+            
+            .section-subtitle2 {
+                font-size: 1.1rem;
+            }
+            
+            .video-meta2 {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+            .language-switcher {
+                top: 15px;
+                right: 15px;
+                gap: 8px;
+                padding: 6px 10px;
+            }
+            .language-flag { width: 25px; }
+        }
+
+
+        @media (max-width: 768px) {
+            .teacher-name {
+                font-size: 3rem;
+            }
+            
+            .teacher-subtitle {
+                font-size: 1.4rem;
+                padding: 0 20px;
+            }
+            
+            .about-container {
+                flex-direction: column;
+            }
+            .teacher-photo{
+                width:250px;
+            }
+            .atom-model {
+                width: 250px;
+                height: 250px;
+            }
+            
+            .modal-content {
+                margin: 20px auto;
+            }
+            
+            .modal-text {
+                padding: 25px;
+            }
+            
+            .modal-image {
+                height: 250px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .teacher-name {
+                font-size: 2.2rem;
+            }
+            
+            .teacher-photo{
+                width:200px;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .achievement-card {
+                min-width: 270px;
+            }
+            
+            .modal-title {
+                font-size: 1.5rem;
+            }
+        }
+
+
+
+    </style>
+</head>
+<body>
+    <header>
+        <div class="language-switcher">
+            <div class="language-flag" data-lang="ru" aria-label="Переключить на русский">
+                <img src="assets/images/flags/Russia.svg" alt="Русский">
+            </div>
+            <div class="language-flag" data-lang="en" aria-label="Switch to English">
+                <img src="assets/images/flags/UK.svg" alt="English">
+            </div>
+            <div class="language-flag" data-lang="kz" aria-label="Переключить на қазақша">
+                <img src="assets/images/flags/Kazakhstan.svg" alt="Қазақша">
+            </div>
+        </div>
+        <div class="header-content">
+            <h1 class="teacher-name">Рахимова Асем Керимбаевна</h1>
+            <p class="teacher-subtitle">Учительница химии с 15-летним опытом. Считает, что креативность — неотъемлемая часть современных и запоминающихся уроков.</p>
+        </div>
+        <div class="atom-background">
+            <div class="nucleus"></div>
+            <div class="orbit orbit-1">
+                <div class="electron"></div>
+            </div>
+            <div class="orbit orbit-2">
+                <div class="electron"></div>
+            </div>
+            <div class="orbit orbit-3">
+                <div class="electron"></div>
+            </div>
+        </div>
+    </header>
+    
+    <section class="about-section">
+        <div class="container">
+            <div class="about-container">
+                <div class="about-text animate-on-scroll">
+                    <h2 class="section-title">Обо мне</h2>
+                    <p class="about-description">
+                        Здравствуйте! Я — учитель химии с 15-летним опытом и искренней увлечённостью своим делом. 
+                        За эти годы я выработала собственный подход к преподаванию, в котором сочетаю фундаментальные знания с творческими методами.
+                    </p>
+                    <p class="about-description">
+                        Для меня важно не просто передавать информацию, а зажигать интерес — показывать, что химия может удивлять, вдохновлять и объяснять, как устроен мир. 
+                        Я активно использую современные инструменты и нестандартные форматы, чтобы сделать каждый урок ярким и запоминающимся.
+                    </p>
+                    <ul class="teacher-details">
+                        <li><i class="fas fa-graduation-cap"></i> Образование: Жетысуский государственный университет имени И.Жансугурова</li>
+                        <!-- <li><i class="fas fa-medal"></i> Квалификация: Учитель высшей категории</li> -->
+                        <li><i class="fas fa-flask"></i> Стаж преподавания: 15 лет, Педагог модератор </li>
+                        <li><i class="fas fa-book"></i>Конкурс "Үздік педидея 2024"🥇</li>
+                    </ul>
+                </div>
+                <div class="teacher-photo-container animate-on-scroll">
+                    <img src="assets/images/apai.jpg" 
+                         alt="Фото Рахимовы Асем Керимбаевны" 
+                         class="teacher-photo">
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="videos-section2">
+        <div class="container2">
+            <div class="section-header2">
+                <h2 class="section-title2">Мой творческий подход✨</h2>
+                <p class="section-subtitle2">
+                    Короткие и яркие видео с авторскими песнями по химии — помогают быстро запомнить элементы, законы и формулы. 
+                    Учёба, которая остаётся в голове!
+                </p>
+            </div>
+            
+            <div class="videos-grid2">
+                
+                <div class="video-card2">
+                    
+                    <div class="video-player2">
+                        <video class="section2-video" controls playsinline>
+                            <source src="assets/video/creativity/1.mp4" type="video/mp4">
+                            Ваш браузер не поддерживает видео.
+                        </video>
+                    </div>
+
+                    <div class="video-info2">
+                        <h3 class="video-title2">Химическое равновесие</h3>
+                        <p class="video-description2">
+                            Песня о химическом равновесии и обратимых реакциях — простое объяснение сложной темы через ритм и рифму. 
+                            Запоминаем, как работает равновесие, и что влияет на его смещение!
+                        </p>
+                        <div class="video-meta2">
+                            <div class="video-duration2">
+                                <i class="fas fa-clock"></i> 59 сек
+                            </div>
+                            <div class="video-date2">
+                                <i class="fas fa-calendar"></i> 01.12.2024
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="video-card2">
+                    <div class="video-player2">
+                        <video class="section2-video" controls playsinline>
+                            <source src="assets/video/creativity/2.mp4" type="video/mp4">
+                            Ваш браузер не поддерживает видео.
+                        </video>
+                    </div>
+                    <div class="video-info2">
+                        <h3 class="video-title2">Кислород: просто о сложном</h3>
+                        <p class="video-description2">
+                            Живая песня про кислород — как его получить, как распознать и что делает этот газ таким особенным. 
+                            Химия становится понятной и не скучной!
+                        </p>
+                        <div class="video-meta2">
+                            <div class="video-duration2">
+                                <i class="fas fa-clock"></i> 1 мин
+                            </div>
+                            <div class="video-date2">
+                                <i class="fas fa-calendar"></i> 17.03.2024
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="video-card2">
+                    <div class="video-player2">
+                        <video class="section2-video" controls playsinline>
+                            <source src="assets/video/creativity/3.mp4" type="video/mp4">
+                            Ваш браузер не поддерживает видео.
+                        </video>
+                    </div>
+                    <div class="video-info2">
+                        <h3 class="video-title2">Сера без путаницы</h3>
+                        <p class="video-description2">
+                            Песня о сере — её свойства, характерные особенности и то, как отличить её от похожих веществ. 
+                            Узнаем, какие бывают соединения серы и как называются её соли. 
+                            Чётко, ясно и без перегрузки — идеальный способ усвоить тему.
+                        </p>
+                        <div class="video-meta2">
+                            <div class="video-duration2">
+                                <i class="fas fa-clock"></i> 1 мин
+                            </div>
+                            <div class="video-date2">
+                                <i class="fas fa-calendar"></i> 06.12.2024
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="achievements-section">
+        <div class="achievements-container">
+            <div class="achievements-title">
+                <h2 class="section-title">Достижения моих учеников</h2>
+            </div>
+            <div class="achievements-carousel">
+                <div class="achievement-card" data-id="1">
+                    <div class="achievement-image">
+                        <img src="assets/images/achievements_students/1.png" alt="Победа на Международной олимпиаде">
+                    </div>
+                    <div class="achievement-text">
+                        <h3 class="achievement-title">Победа на Международной олимпиаде</h3>
+                        <p class="achievement-description">Ученик Альмухамедов Мухамеджан занял II место на Престижной Дистанциионной олимпиаде по Химии</p>
+                    </div>
+                </div>
+                
+                <div class="achievement-card" data-id="2">
+                    <div class="achievement-image">
+                        <img src="assets/images/achievements_students/2.png" alt="Участие в международной научной конференции с докладом">
+                    </div>
+                    <div class="achievement-text">
+                        <h3 class="achievement-title">Участие в международной научной конференции с докладом</h3>
+                        <p class="achievement-description">Мамырова Аружан, Доклад на Progress in Science 2024 (Брюссель): электрохимические сенсоры для сердечных биомаркеров.</p>
+                    </div>
+                </div>
+                
+                <div class="achievement-card" data-id="3">
+                    <div class="achievement-image">
+                        <img src="assets/images/achievements_students/3.png" alt="Участие в международной научной конференции с докладом">
+                    </div>
+                    <div class="achievement-text">
+                        <h3 class="achievement-title">Участие в международной научной конференции с докладом</h3>
+                        <p class="achievement-description">Кенжегара Сымбат Маратқызы, Доклад на Progress in Science 2024 (Брюссель): электрохимические сенсоры для сердечных биомаркеров.</p>
+                    </div>
+                </div>
+                
+                <div class="achievement-card" data-id="4">
+                    <div class="achievement-image">
+                        <img src="assets/images/achievements_students/4.png" alt="I место на международном конкурсе 'Менің мектебім'">
+                    </div>
+                    <div class="achievement-text">
+                        <h3 class="achievement-title">I место на международном конкурсе "Менің мектебім"</h3>
+                        <p class="achievement-description">Победа на международном конкурсе школьных проектов ко Дню знаний, Талдыкорган, 2022.</p>
+                    </div>
+                </div>
+                
+                <div class="achievement-card" data-id="5">
+                    <div class="achievement-image">
+                        <img src="assets/images/achievements_students/5.png" alt="II место на Республиканской олимпиаде KIO по химии">
+                    </div>
+                    <div class="achievement-text">
+                        <h3 class="achievement-title">II место на Республиканской олимпиаде KIO по химии</h3>
+                        <p class="achievement-description">Призовое место на республиканской интеллектуальной олимпиаде KIO.KZ по химии среди учеников 8 класса.</p>
+                    </div>
+                </div>
+                
+                <div class="achievement-card" data-id="6">
+                    <div class="achievement-image">
+                        <img src="assets/images/achievements_students/6.png" alt="II место на Республиканской олимпиаде по химии">
+                    </div>
+                    <div class="achievement-text">
+                        <h3 class="achievement-title">II место на Республиканской олимпиаде по химии</h3>
+                        <p class="achievement-description">Әкімжан Айым заняла II место в республиканской дистанционной олимпиаде по химии, набрав 87% правильных ответов и 86 баллов.</p>
+                    </div>
+                </div>
+                
+                <div class="achievement-card" data-id="7">
+                    <div class="achievement-image">
+                        <img src="assets/images/achievements_students/7.png" alt="II место на Республиканском конкурсе научных проектов">
+                    </div>
+                    <div class="achievement-text">
+                        <h3 class="achievement-title">II место на Республиканском конкурсе научных проектов</h3>
+                        <p class="achievement-description">Русланқызы Жания заняла II место в секции «Техника» на республиканском конкурсе научных проектов с работой по биопластику и его роли в экологии.</p>
+                    </div>
+                </div>
+                
+                <div class="achievement-card" data-id="8">
+                    <div class="achievement-image">
+                        <img src="assets/images/achievements_students/8.png" alt="II место на Республиканской олимпиаде по химии">
+                    </div>
+                    <div class="achievement-text">
+                        <h3 class="achievement-title">II место на Республиканской олимпиаде по химии</h3>
+                        <p class="achievement-description">Болатбай Нурикамал занялa II место на республиканской дистанционной олимпиаде по химии, правильно ответив на 81% заданий и набрав 80 баллов.</p>
+                    </div>
+                </div>
+                
+                <div class="achievement-card" data-id="9">
+                    <div class="achievement-image">
+                        <img src="assets/images/achievements_students/9.png" alt="II место на Республиканской олимпиаде по химии">
+                    </div>
+                    <div class="achievement-text">
+                        <h3 class="achievement-title">II место на Республиканской олимпиаде по химии</h3>
+                        <p class="achievement-description">Әкімжан Айым заняла II место в республиканской дистанционной олимпиаде по химии, правильно ответив на 81% заданий и набрав 80 баллов.</p>
+                    </div>
+                </div>
+
+                <div class="achievement-card" data-id="10">
+                    <div class="achievement-image">
+                        <img src="assets/images/achievements_students/10.png" alt="II место на Республиканском конкурсе научных проектов">
+                    </div>
+                    <div class="achievement-text">
+                        <h3 class="achievement-title">II место на Республиканском конкурсе научных проектов</h3>
+                        <p class="achievement-description">Асқарбай Айым заняла II место в секции «Техника» на республиканском конкурсе научных проектов с работой по биопластику и его роли в экологии.</p>
+                    </div>
+                </div>
+
+                <div class="achievement-card" data-id="11">
+                    <div class="achievement-image">
+                        <img src="assets/images/achievements_students/11.png" alt="III место на Республиканской олимпиаде по химии">
+                    </div>
+                    <div class="achievement-text">
+                        <h3 class="achievement-title">III место на Республиканской олимпиаде по химии</h3>
+                        <p class="achievement-description">Мақсатқызы Инабат заняла III место в республиканской дистанционной олимпиаде по химии, правильно ответив на 74% заданий и набрав 73 баллов.</p>
+                    </div>
+                </div>
+
+                <div class="achievement-card" data-id="12">
+                    <div class="achievement-image">
+                        <img src="assets/images/achievements_students/12.png" alt="III место на Республиканской олимпиаде по химии">
+                    </div>
+                    <div class="achievement-text">
+                        <h3 class="achievement-title">III место на Республиканской олимпиаде по химии</h3>
+                        <p class="achievement-description">Әкімжан Айым заняла III место в республиканской дистанционной олимпиаде по химии, правильно ответив на 74% заданий и набрав 73 баллов.</p>
+                    </div>
+                </div>
+
+                <div class="achievement-card" data-id="13">
+                    <div class="achievement-image">
+                        <img src="assets/images/achievements_students/13.png" alt="I место на школьной олимпиаде по химии в NIS">
+                    </div>
+                    <div class="achievement-text">
+                        <h3 class="achievement-title">I место на школьной олимпиаде по химии в NIS</h3>
+                        <p class="achievement-description">Әкімжан Айым заняла первое место в секции «Химия» на школьной олимпиаде среди учеников 10 класса Назарбаев Интеллектуальной школы.</p>
+                    </div>
+                </div>
+
+                <div class="achievement-card" data-id="14">
+                    <div class="achievement-image">
+                        <img src="assets/images/achievements_students/14.png" alt="I место на школьном этапе Юниорской Республиканской олимпиады">
+                    </div>
+                    <div class="achievement-text">
+                        <h3 class="achievement-title">I место на школьном этапе Юниорской Республиканской олимпиады</h3>
+                        <p class="achievement-description">Ринатқызы Айшолпан заняла первое место на школьном этапе Юниорской Республиканской олимпиады по химии среди учащихся Назарбаев Интеллектуальной школы г. Талдыкорган</p>
+                    </div>
+                </div>
+
+                <div class="achievement-card" data-id="15">
+                    <div class="achievement-image">
+                    <img src="assets/images/achievements_students/15.png" alt="I место на школьном этапе Юниорской Республиканской олимпиады">
+                    </div>
+                    <div class="achievement-text">
+                        <h3 class="achievement-title">I место на школьном этапе Юниорской Республиканской олимпиады</h3>
+                        <p class="achievement-description">Әкімжан Айым заняла первое место на школьном этапе Юниорской Республиканской олимпиады по химии среди учащихся Назарбаев Интеллектуальной школы г. Талдыкорган</p>
+                    </div>
+                </div>
+
+                <div class="achievement-card" data-id="16">
+                    <div class="achievement-image">
+                        <img src="assets/images/achievements_students/16.png" alt="II место на школьной олимпиаде по химии в NIS">
+                    </div>
+                    <div class="achievement-text">
+                        <h3 class="achievement-title">II место на школьной олимпиаде по химии в NIS</h3>
+                        <p class="achievement-description">Ринатқызы Айшолпан заняла второе место в секции «Химия» на школьной олимпиаде среди учеников 9 класса Назарбаев Интеллектуальной школы.</p>
+                    </div>
+                </div>
+
+                <div class="achievement-card" data-id="17">
+                    <div class="achievement-image">
+                        <img src="assets/images/achievements_students/17.png" alt="II место на олимпиаде OILAY по химии среди шаңыраков">
+                    </div>
+                    <div class="achievement-text">
+                        <h3 class="achievement-title">II место на олимпиаде OILAY по химии среди шаңыраков</h3>
+                        <p class="achievement-description">Тұрсынбекқызы Ұлпа заняла II место в олимпиаде OILAY по химии, проводимой между шаңыраками Назарбаев Интеллектуальной школы г. Талдыкорган.</p>
+                    </div>
+                </div>
+
+                <div class="achievement-card" data-id="18">
+                    <div class="achievement-image">
+                        <img src="assets/images/achievements_students/18.png" alt="II место на школьном этапе Юниорской Республиканской олимпиады">
+                    </div>
+                    <div class="achievement-text">
+                        <h3 class="achievement-title">II место на школьном этапе Юниорской Республиканской олимпиады</h3>
+                        <p class="achievement-description">Нұрақбай Нұрсая заняла второе место на школьном этапе Юниорской Республиканской олимпиады по химии среди учащихся Назарбаев Интеллектуальной школы г. Талдыкорган</p>
+                    </div>
+                </div>
+
+                <div class="achievement-card" data-id="19">
+                    <div class="achievement-image">
+                        <img src="assets/images/achievements_students/19.png" alt="III место на школьной олимпиаде по химии в NIS">
+                    </div>
+                    <div class="achievement-text">
+                        <h3 class="achievement-title">III место на школьной олимпиаде по химии в NIS</h3>
+                        <p class="achievement-description">Әкімжан Айым заняла третье место в секции «Химия» на школьной олимпиаде среди учеников 9 класса Назарбаев Интеллектуальной школы.</p>
+                    </div>
+                </div>
+
+                <div class="achievement-card" data-id="20">
+                    <div class="achievement-image">
+                        <img src="assets/images/achievements_students/20.png" alt="III место на школьном фестивале научных проектов">
+                    </div>
+                    <div class="achievement-text">
+                        <h3 class="achievement-title">III место на школьном фестивале научных проектов</h3>
+                        <p class="achievement-description">Ученик 10 класса Кенжебек Жәнібек занял III место в секции «Химия» на школьном фестивале научных проектов с работой по эффективным методам решения задач по химии..</p>
+                    </div>
+                </div>
+
+
+                <div class="achievement-card" data-id="21">
+                    <div class="achievement-image">
+                        <img src="assets/images/achievements_students/21.png" alt="III место на школьном этапе Юниорской Республиканской олимпиады">
+                    </div>
+                    <div class="achievement-text">
+                        <h3 class="achievement-title">III место на школьном этапе Юниорской Республиканской олимпиады</h3>
+                        <p class="achievement-description">Бурахан Ділназ заняла третье место на школьном этапе Юниорской Республиканской олимпиады по химии среди учащихся Назарбаев Интеллектуальной школы г. Талдыкорган</p>
+                    </div>
+                </div>
+
+                <div class="achievement-card" data-id="22">
+                    <div class="achievement-image">
+                        <img src="assets/images/achievements_students/22.png" alt="III место на школьном фестивале научных проектов">
+                    </div>
+                    <div class="achievement-text">
+                        <h3 class="achievement-title">III место на школьном фестивале научных проектов</h3>
+                        <p class="achievement-description">Ученица 9 класса Болатбай Нурикамал заняла III место в секции «Химия» на школьном фестивале научных проектов.</p>
+                    </div>
+                </div>
+
+                <div class="achievement-card" data-id="23">
+                    <div class="achievement-image">
+                        <img src="assets/images/achievements_students/23.png" alt="III место на олимпиаде OILAY по химии среди шаңыраков">
+                    </div>
+                    <div class="achievement-text">
+                        <h3 class="achievement-title">III место на олимпиаде OILAY по химии среди шаңыраков</h3>
+                        <p class="achievement-description">Әкімжан Айым заняла III место в олимпиаде OILAY по химии, проводимой между шаңыраками Назарбаев Интеллектуальной школы г. Талдыкорган.</p>
+                    </div>
+                </div>
+
+                <div class="achievement-card" data-id="24">
+                    <div class="achievement-image">
+                        <img src="assets/images/achievements_students/24.png" alt="III место на школьном фестивале научных проектов">
+                    </div>
+                    <div class="achievement-text">
+                        <h3 class="achievement-title">III место на школьном фестивале научных проектов</h3>
+                        <p class="achievement-description">Ученица 9 класса Әкімжан Айым заняла III место в секции «Химия» на школьном фестивале научных проектов.</p>
+                    </div>
+                </div>
+
+                <div class="achievement-card" data-id="25">
+                    <div class="achievement-image">
+                        <img src="assets/images/achievements_students/25.png" alt="Победа в номинации «Самый глобальный проект» на школьном фестивале научных проектов">
+                    </div>
+                    <div class="achievement-text">
+                        <h3 class="achievement-title">Победа в номинации «Самый глобальный проект» на школьном фестивале научных проектов</h3>
+                        <p class="achievement-description">Русланқызы Жания была удостоена диплома в номинации «Ең жаһандық жоба» за экологически ориентированный проект по биопластику</p>
+                    </div>
+                </div>
+
+                <div class="achievement-card" data-id="26">
+                    <div class="achievement-image">
+                        <img src="assets/images/achievements_students/26.png" alt="Победа в номинации «Самый глобальный проект» на школьном фестивале научных проектов">
+                    </div>
+                    <div class="achievement-text">
+                        <h3 class="achievement-title">Победа в номинации «Самый глобальный проект» на школьном фестивале научных проектов</h3>
+                        <p class="achievement-description">Аскарбай Айым была удостоена диплома в номинации «Ең жаһандық жоба» за экологически ориентированный проект по биопластику</p>
+                    </div>
+                </div>
+
+                <div class="achievement-card" data-id="27">
+                    <div class="achievement-image">
+                        <img src="assets/images/achievements_students/27.png" alt="Победа в номинации «Лучший проектный продукт» на школьном фестивале научных проектов">
+                    </div>
+                    <div class="achievement-text">
+                        <h3 class="achievement-title">Победа в номинации «Лучший проектный продукт» на школьном фестивале научных проектов</h3>
+                        <p class="achievement-description">Проект Қимаділ Асылымай был признан лучшим в номинации «Үздік жобалық өнім» на фестивале научных проектов в секции «Химия».</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+    <section class="teacher-achievements-section">
+        <div class="achievements-container">
+            <div class="achievements-title">
+                <h2 class="section-title">Мои достижения</h2>
+            </div>
+            <div class="achievements-carousel">
+                <div class="achievement-card" data-id="t1">
+                    <div class="achievement-image">
+                        <img src="assets/images/achievements_apai/1.jpg" alt="Почётная грамота">
+                    </div>
+                    <div class="achievement-text">
+                        <h3 class="achievement-title">Победа в конкурсе «Лучшая педагогическая идея»</h3>
+                        <p class="achievement-description">Победа в школьном конкурсе педагогических идей, направленных на развитие инновационных подходов в обучении</p>
+                    </div>
+                </div>
+                
+                <div class="achievement-card" data-id="t2">
+                    <div class="achievement-image">
+                        <img src="assets/images/achievements_apai/2.jpg" alt="Публикация">
+                    </div>
+                    <div class="achievement-text">
+                        <h3 class="achievement-title">Прохождение IELTS (Academic) на уровне B1</h3>
+                        <p class="achievement-description">Успешная сдача международного экзамена IELTS с общим баллом 4.5 и уровнем CEFR B1.</p>
+                    </div>
+                </div>
+                
+                <div class="achievement-card" data-id="t3">
+                    <div class="achievement-image">
+                        <img src="assets/images/achievements_apai/3.png" alt="Сертификат">
+                    </div>
+                    <div class="achievement-text">
+                        <h3 class="achievement-title">Благодарственное письмо от педагогического коллектива НИШ</h3>
+                        <p class="achievement-description">Выражена благодарность за вклад в развитие учеников и продвижение ценностей образования.</p>
+                    </div>
+                </div>
+                
+                <div class="achievement-card" data-id="t4">
+                    <div class="achievement-image">
+                        <img src="assets/images/achievements_apai/4.png" alt="Сертификат">
+                    </div>
+                    <div class="achievement-text">
+                        <h3 class="achievement-title">Благодарственное письмо за участие в работе жюри областного этапа республиканской олимпиады</h3>
+                        <p class="achievement-description">Выражена благодарность за вклад в проведение III (областного) этапа республиканской олимпиады среди учащихся 9–11(12) классов.</p>
+                    </div>
+                </div>
+                
+                <div class="achievement-card" data-id="t5">
+                    <div class="achievement-image">
+                        <img src="assets/images/achievements_apai/5.png" alt="Сертификат">
+                    </div>
+                    <div class="achievement-text">
+                        <h3 class="achievement-title">Благодарственное письмо от Управления образования г. Алматы</h3>
+                        <p class="achievement-description">Признание вклада в формирование интеллектуальной среды в Алматы и поздравление с профессиональным праздником.</p>
+                    </div>
+                </div>
+                
+                <div class="achievement-card" data-id="t6">
+                    <div class="achievement-image">
+                        <img src="assets/images/achievements_apai/6.jpg" alt="Сертификат">
+                    </div>
+                    <div class="achievement-text">
+                        <h3 class="achievement-title">Благодарственное письмо за участие в волонтёрской программе</h3>
+                        <p class="achievement-description">Отмечен высокий уровень профессионализма и заботы в рамках волонтёрской деятельности в школе им. Е. Сыкымова.</p>
+                    </div>
+                </div>
+
+                <div class="achievement-card" data-id="t7">
+                    <div class="achievement-image">
+                        <img src="assets/images/achievements_apai/7.jpg" alt="Сертификат">
+                    </div>
+                    <div class="achievement-text">
+                        <h3 class="achievement-title">Благодарственное письмо за участие в августовской республиканской педагогической конференции</h3>
+                        <p class="achievement-description">Выражена благодарность за активную работу в предметной секции и обмен лучшими педагогическими практиками.</p>
+                    </div>
+                </div>
+
+                <div class="achievement-card" data-id="t8">
+                    <div class="achievement-image">
+                        <img src="assets/images/achievements_apai/8.jpg" alt="Сертификат">
+                    </div>
+                    <div class="achievement-text">
+                        <h3 class="achievement-title">Прохождение тренинга по подготовке тренеров программы «Крепкая семья»</h3>
+                        <p class="achievement-description">Участие в международном тренинге UNODC по программе поддержки родителей и детей «Крепкая семья (SFP 10–14)».</p>
+                    </div>
+                </div>
+
+                <div class="achievement-card" data-id="t9">
+                    <div class="achievement-image">
+                        <img src="assets/images/achievements_apai/9.jpg" alt="Сертификат">
+                    </div>
+                    <div class="achievement-text">
+                        <h3 class="achievement-title">Победа на республиканском конкурсе «Үздік педагог портфолиосы – 2021»</h3>
+                        <p class="achievement-description">Получен диплом I степени за участие в республиканском конкурсе, посвящённом 30-летию Независимости РК.</p>
+                    </div>
+                </div>
+
+                <div class="achievement-card" data-id="t10">
+                    <div class="achievement-image">
+                        <img src="assets/images/achievements_apai/10.jpg" alt="Сертификат">
+                    </div>
+                    <div class="achievement-text">
+                        <h3 class="achievement-title">Благодарность за работу на платформе Daryn.online в период ЧП</h3>
+                        <p class="achievement-description">Отмечен вклад в онлайн-обучение школьников на платформе Daryn.online во время чрезвычайного положения</p>
+                    </div>
+                </div>
+
+                <div class="achievement-card" data-id="t11">
+                    <div class="achievement-image">
+                        <img src="assets/images/achievements_apai/11.jpg" alt="Сертификат">
+                    </div>
+                    <div class="achievement-text">
+                        <h3 class="achievement-title">Благодарность от администрации Назарбаев Интеллектуальной школы г. Алматы</h3>
+                        <p class="achievement-description">Отмечен вклад в организацию и проведение школьных мероприятий.</p>
+                    </div>
+                </div>
+
+                <div class="achievement-card" data-id="t12">
+                    <div class="achievement-image">
+                        <img src="assets/images/achievements_apai/12.jpg" alt="Сертификат">
+                    </div>
+                    <div class="achievement-text">
+                        <h3 class="achievement-title">Победа в сетевом исследовательском конкурсе среди учителей NIS</h3>
+                        <p class="achievement-description">Отмечена победителем сетевого конкурса по исследовательской деятельности среди учителей.</p>
+                    </div>
+                </div>
+
+                <div class="achievement-card" data-id="t13">
+                    <div class="achievement-image">
+                        <img src="assets/images/achievements_apai/13.jpg" alt="Сертификат">
+                    </div>
+                    <div class="achievement-text">
+                        <h3 class="achievement-title">Победа на Республиканской олимпиаде по химии среди учителей</h3>
+                        <p class="achievement-description">Победа в республиканской онлайн-олимпиаде среди учителей по предмету химии.</p>
+                    </div>
+                </div>
+
+                <div class="achievement-card" data-id="t14">
+                    <div class="achievement-image">
+                        <img src="assets/images/achievements_apai/14.jpg" alt="Сертификат">
+                    </div>
+                    <div class="achievement-text">
+                        <h3 class="achievement-title">Благодарность за участие в конкурсе «Әрбір шәкірт — бір жұлдыз»</h3>
+                        <p class="achievement-description">Участие в эстетико-воспитательном проекте, направленном на развитие патриотизма и творческого мышления у учащихся.</p>
+                    </div>
+                </div>
+
+                <div class="achievement-card" data-id="t15">
+                    <div class="achievement-image">
+                        <img src="assets/images/achievements_apai/15.jpg" alt="Сертификат">
+                    </div>
+                    <div class="achievement-text">
+                        <h3 class="achievement-title">II место на Республиканской олимпиаде по химии от Daryn.online</h3>
+                        <p class="achievement-description">Призовое место на онлайн-олимпиаде для учителей по химии в 2023 году.</p>
+                    </div>
+                </div>
+
+                <div class="achievement-card" data-id="t16">
+                    <div class="achievement-image">
+                        <img src="assets/images/achievements_apai/16.jpg" alt="Сертификат">
+                    </div>
+                    <div class="achievement-text">
+                        <h3 class="achievement-title">II место на Республиканской олимпиаде по химии для учителей</h3>
+                        <p class="achievement-description">В Сентябре 2022 года заняла II место на республиканской олимпиаде, показав высокий результат — 81% правильных ответов.</p>
+                    </div>
+                </div>
+
+                <div class="achievement-card" data-id="t17">
+                    <div class="achievement-image">
+                        <img src="assets/images/achievements_apai/17.jpg" alt="Сертификат">
+                    </div>
+                    <div class="achievement-text">
+                        <h3 class="achievement-title">Благодарственное письмо за участие в программе «Берік отбасы»</h3>
+                        <p class="achievement-description">Благодарность за успешную организацию седьмого этапа программы «Берік отбасы» в 2023–2024 учебном году.</p>
+                    </div>
+                </div>
+
+                <div class="achievement-card" data-id="t18">
+                    <div class="achievement-image">
+                        <img src="assets/images/achievements_apai/18.png" alt="Удостоверение, подтверждающее подготовку победителей международной олимпиады">
+                    </div>
+                    <div class="achievement-text">
+                        <h3 class="achievement-title">Удостоверение, подтверждающее подготовку победителей международной олимпиады</h3>
+                        <p class="achievement-description">Подтверждение подготовки победителей международной дистанционной олимпиады «XXI ғасыр оқушысы» в 2020 году.</p>
+                    </div>
+                </div>
+
+                <div class="achievement-card" data-id="t19">
+                    <div class="achievement-image">
+                        <img src="assets/images/achievements_apai/19.jpg" alt="Сертификат">
+                    </div>
+                    <div class="achievement-text">
+                        <h3 class="achievement-title">II место на Республиканской дистанционной олимпиаде по химии для учителей</h3>
+                        <p class="achievement-description">В апреле 2023 года заняла II место на республиканской олимпиаде, показав высокий результат — 87% правильных ответов.</p>
+                    </div>
+                </div>
+
+                <div class="achievement-card" data-id="t20">
+                    <div class="achievement-image">
+                        <img src="assets/images/achievements_apai/20.jpg" alt="Сертификат">
+                    </div>
+                    <div class="achievement-text">
+                        <h3 class="achievement-title">III место на Республиканской интеллектуальной олимпиаде KIO по химии</h3>
+                        <p class="achievement-description">Призовое место на олимпиаде KIO по химии среди педагогов</p>
+                    </div>
+                </div>
+
+                <div class="achievement-card" data-id="t21">
+                    <div class="achievement-image">
+                        <img src="assets/images/achievements_apai/21.jpg" alt="Сертификат">
+                    </div>
+                    <div class="achievement-text">
+                        <h3 class="achievement-title">Благодарность за активное участие в библиотечной деятельности</h3>
+                        <p class="achievement-description">В 2019 году была отмечена за инициативность и поддержку школьной библиотеки, а также за организацию мероприятий в качестве педагога-организатора шаңырака «Үш қоңыр».</p>
+                    </div>
+                </div>
+
+                <div class="achievement-card" data-id="t22">
+                    <div class="achievement-image">
+                        <img src="assets/images/achievements_apai/22.png" alt="Сертификат">
+                    </div>
+                    <div class="achievement-text">
+                        <h3 class="achievement-title">Организация сессий в рамках программы «Тату отбасы»</h3>
+                        <p class="achievement-description">Участие в успешной организации и проведении сессий для детей и семей по программе «Тату отбасы» в 7 классе.</p>
+                    </div>
+                </div>
+
+                <div class="achievement-card" data-id="t23">
+                    <div class="achievement-image">
+                        <img src="assets/images/achievements_apai/23.png" alt="Сертификат">
+                    </div>
+                    <div class="achievement-text">
+                        <h3 class="achievement-title">Участие в мини-конференции по обмену педагогическим опытом</h3>
+                        <p class="achievement-description">Выступление на мини-конференции в рамках распространения опыта Назарбаев Интеллектуальных школ.</p>
+                    </div>
+                </div>
+
+                <div class="achievement-card" data-id="t24">
+                    <div class="achievement-image">
+                        <img src="assets/images/achievements_apai/24.jpg" alt="Сертификат">
+                    </div>
+                    <div class="achievement-text">
+                        <h3 class="achievement-title">Награда в номинации «Лучшее исполнение песни» на поэтическом вечере</h3>
+                        <p class="achievement-description">Участие и победа в номинации «Лучшее исполнение песни» на поэтическом вечере, посвящённом Мукагали Макатаеву.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+    <section class="atom-section">
+        <div class="atom-container">
+            <h2 class="section-title animate-on-scroll">Удивительный мир атомов</h2>
+            <div class="atom-model">
+                <div class="nucleus"></div>
+                <div class="orbit orbit-1">
+                    <div class="electron"></div>
+                </div>
+                <div class="orbit orbit-2">
+                    <div class="electron"></div>
+                </div>
+                <div class="orbit orbit-3">
+                    <div class="electron"></div>
+                </div>
+            </div>
+            <p class="atom-description animate-on-scroll">
+                Атом - это фундаментальная частица вещества, состоящая из ядра и электронов, вращающихся вокруг него. 
+                Изучение строения атома позволяет нам понять химические свойства элементов и законы, по которым 
+                образуются молекулы и сложные соединения.
+            </p>
+        </div>
+    </section>
+    
+
+    <section class="videos-section">
+        <div class="videos-container">
+            <div class="videos-title">
+            <h2 class="section-title">Процесс обучения</h2>
+            <p class="section-subtitle"></p>
+            </div>
+
+            <div class="video-tiktok-container">
+            <div class="video-nav prev">
+                <i class="fas fa-chevron-left"></i>
+            </div>
+
+            <div class="videos-carousel">
+                <div class="video-tiktok-item active" data-src="assets/video/lessons/1.mp4">
+                <div class="video-player"></div>
+                <div class="video-info">
+                    <h3 class="video-title">Макро и Микро элементы</h3>
+                    <p class="video-description">
+                    Для лучшего освоения материала ученики сыграли в игру "Find me" и собрали пазл и т.д.
+                    </p>
+                </div>
+                </div>
+
+                <div class="video-tiktok-item" data-src="assets/video/lessons/2.mp4">
+                <div class="video-player"></div>
+                <div class="video-info">
+                    <h3 class="video-title">Спирты</h3>
+                    <p class="video-description">
+                    Наглядное объяснение спиртов с использованием 3D-моделей.
+                    </p>
+                </div>
+                </div>
+
+                <div class="video-tiktok-item" data-src="assets/video/lessons/3.mp4">
+                <div class="video-player"></div>
+                <div class="video-info">
+                    <h3 class="video-title">Разносторонее расмотрение темы</h3>
+                    <p class="video-description">
+                    Мои ученики активно рассмотрели тему с разных сторон интересным образом.
+                    </p>
+                </div>
+                </div>
+
+                <div class="video-tiktok-item" data-src="assets/video/lessons/4.mp4">
+                <div class="video-player"></div>
+                <div class="video-info">
+                    <h3 class="video-title">Эксперимент</h3>
+                    <p class="video-description">
+                    Вместе с учеником сделали увлекательнейший эксперимент.
+                    </p>
+                </div>
+                </div>
+
+                <div class="video-tiktok-item" data-src="assets/video/lessons/5.mp4">
+                <div class="video-player"></div>
+                <div class="video-info">
+                    <h3 class="video-title">Групповая работа</h3>
+                    <p class="video-description">
+                    Групповая работа - один из лучших методов обучения.
+                    </p>
+                </div>
+                </div>
+
+                <div class="video-tiktok-item" data-src="assets/video/lessons/6.mp4">
+                <div class="video-player"></div>
+                <div class="video-info">
+                    <h3 class="video-title">Эксперимент</h3>
+                    <p class="video-description">
+                    Вместе с ученицей сделали занимательнейший эксперимент.
+                    </p>
+                </div>
+                </div>
+
+            </div>
+
+            <div class="video-nav next">
+                <i class="fas fa-chevron-right"></i>
+            </div>
+
+            <div class="video-indicator">
+                <div class="indicator-dot active" data-index="0"></div>
+                <div class="indicator-dot" data-index="1"></div>
+                <div class="indicator-dot" data-index="2"></div>
+                <div class="indicator-dot" data-index="3"></div>
+                <div class="indicator-dot" data-index="4"></div>
+                <div class="indicator-dot" data-index="5"></div>
+            </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="videos-section">
+        <div class="videos-container">
+            <div class="videos-title">
+            <h2 class="section-title">Мои ученики</h2>
+            <p class="section-subtitle"></p>
+            </div>
+
+            <div class="video-tiktok-container">
+            <div class="video-nav prev">
+                <i class="fas fa-chevron-left"></i>
+            </div>
+
+            <div class="videos-carousel">
+                <div class="video-tiktok-item active" data-src="assets/video/feedbacks/1.mp4">
+                <div class="video-player"></div>
+                <div class="video-info">
+                    <h3 class="video-title">Подготовка к ЕНТ</h3>
+                    <p class="video-description">
+                    Отзыв от моей ученицы, которая провела со мной активную подготовку к ЕНТ.
+                    </p>
+                </div>
+                </div>
+
+                <div class="video-tiktok-item" data-src="assets/video/feedbacks/2.mp4">
+                <div class="video-player"></div>
+                <div class="video-info">
+                    <h3 class="video-title">"Кто выиграет миллион"</h3>
+                    <p class="video-description">
+                    Мы с учениками восьмого класса сыграли в игру "Кто выиграет миллион", чтобы интересным образом изучить тему.
+                    </p>
+                </div>
+                </div>
+
+                <div class="video-tiktok-item" data-src="assets/video/feedbacks/3.mp4">
+                <div class="video-player"></div>
+                <div class="video-info">
+                    <h3 class="video-title">Обратная связь от родителей учеников</h3>
+                    <p class="video-description">
+                    Это лучше послушать.
+                    </p>
+                </div>
+                </div>
+
+                <div class="video-tiktok-item" data-src="assets/video/feedbacks/4.mp4">
+                <div class="video-player"></div>
+                <div class="video-info">
+                    <h3 class="video-title">"Кто выиграет миллион"</h3>
+                    <p class="video-description">
+                    Мы с учениками восьмого класса сыграли в игру "Кто выиграет миллион", чтобы интересным образом изучить тему.
+                    </p>
+                </div>
+                </div>
+
+
+                <div class="video-tiktok-item" data-src="assets/video/feedbacks/5.mp4">
+                <div class="video-player"></div>
+                <div class="video-info">
+                    <h3 class="video-title">"Кто выиграет миллион"</h3>
+                    <p class="video-description">
+                    Еще больше в моем инстаграмме.
+                    </p>
+                </div>
+                </div>
+
+            </div>
+
+            <div class="video-nav next">
+                <i class="fas fa-chevron-right"></i>
+            </div>
+
+            <div class="video-indicator">
+                <div class="indicator-dot active" data-index="0"></div>
+                <div class="indicator-dot" data-index="1"></div>
+                <div class="indicator-dot" data-index="2"></div>
+                <div class="indicator-dot" data-index="3"></div>
+                <div class="indicator-dot" data-index="4"></div>
+            </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="social-section">
+        <div class="social-atom">
+            <div class="social-nucleus"></div>
+            <div class="social-orbit social-orbit-1">
+                <div class="social-electron"></div>
+            </div>
+            <div class="social-orbit social-orbit-2">
+                <div class="social-electron"></div>
+            </div>
+            <div class="social-orbit social-orbit-3">
+                <div class="social-electron"></div>
+            </div>
+        </div>
+        
+        <div class="social-container">
+            <h2 class="social-title">Еще больше обо мне</h2>
+            
+            <div class="social-icons">
+                <a href="https://www.instagram.com/asem_rakhimovaaa/" target="_blank" class="social-link">
+                    
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%236a11cb'%3E%3Cpath d='M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z'/%3E%3C/svg%3E" 
+                         alt="Instagram" class="social-icon">
+                </a>
+                
+                <a href="https://www.tiktok.com/@rakhimovaassem?_t=ZM-8xEGtCT4gUg&_r=1" target="_blank" class="social-link">
+                    
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%236a11cb'%3E%3Cpath d='M12.53.02C13.84 0 15.14.01 16.44 0c.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z'/%3E%3C/svg%3E" 
+                         alt="TikTok" class="social-icon">
+                </a>
+            </div>
+        </div>
+    </section>
+
+
+    <footer>
+        <div class="footer-content">
+            <h3 class="footer-title">Контактная информация</h3>
+            <div class="contact-info">
+                <p><i class="fas fa-envelope"></i> Email: rakhimova_a@tk.nis.edu.kz</p>
+                <p><i class="fas fa-phone"></i> Телефон: +7 (702) 579-43-25</p>
+                <p><i class="fas fa-school"></i> Школа: НИШ ФМН Г.Талдыкорган</p>
+            </div>
+            <p class="copyright">© 2025 Сайт учительницы химии. Все права защищены.</p>
+        </div>
+    </footer>
+    
+    <div id="achievementModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div class="modal-image">
+                <img id="modalImg" src="" alt="Достижение">
+            </div>
+            <div class="modal-text">
+                <h2 id="modalTitle" class="modal-title"></h2>
+                <span id="modalDate" class="modal-date"></span>
+                <p id="modalDescription" class="modal-description"></p>
+                <div class="modal-docs">
+                    <h3 class="docs-title"></h3>
+                    <div id="documentsContainer"></div>
+                </div>
+                <!-- <div class="modal-docs">
+                    <h3 class="docs-title">Документы по достижению</h3>
+                    <a href="#" class="doc-link" target="_blank">
+                        <i class="fas fa-file-pdf"></i> Диплом победителя
+                    </a>
+                    <a href="#" class="doc-link" target="_blank">
+                        <i class="fas fa-file-word"></i> Научная работа
+                    </a>
+                    <a href="#" class="doc-link" target="_blank">
+                        <i class="fas fa-file-image"></i> Фото с награждения
+                    </a>
+                </div> -->
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        const achievementsData = {
+            1: {
+                title: "Победа на Международной олимпиаде",
+                date: "15 Июля 2020 г.",
+                description: "Ученик Альмухамедов Мухамеджан занял 2 место на Престижной Дистанциионной олимпиаде по Химии, показав свои блестящие знания. Стоит отметить, что это далеко не первое достижение Мухамеджана.",
+                image: "assets/images/achievements_students/1.png"
+            },
+            2: {
+                title: "Участие в международной научной конференции с докладом",
+                date: "22-23 Февраля 2024 г.",
+                description: "Мамырова Аружан в Феврале 2024 года приняла участие в 5-й Международной научной конференции Progress in Science (Брюссель, Бельгия) с научным докладом на тему «Electrochemical sensors based on cardiovascular biomarkers». Работа была посвящена разработке и исследованию электрохимических сенсоров, предназначенных для обнаружения биомаркеров, связанных с состоянием сердечно-сосудистой системы. Участие в конференции подтвердило актуальность и научную значимость проведённых исследований, а также способствовало обмену опытом с международным научным сообществом.",
+                image: "assets/images/achievements_students/2.png"
+            },
+            3: {
+                title: "Участие в международной научной конференции с докладом",
+                date: "22-23 Февраля 2024 г.",
+                description: "Кенжегара Сымбат Маратқызы в Феврале 2024 года приняла участие в 5-й Международной научной конференции Progress in Science (Брюссель, Бельгия) с научным докладом на тему «Electrochemical sensors based on cardiovascular biomarkers». Работа была посвящена разработке и исследованию электрохимических сенсоров, предназначенных для обнаружения биомаркеров, связанных с состоянием сердечно-сосудистой системы. Участие в конференции подтвердило актуальность и научную значимость проведённых исследований, а также способствовало обмену опытом с международным научным сообществом.",
+                image: "assets/images/achievements_students/3.png"
+            },
+            4: {
+                title: "1 место на международном конкурсе 'Менің мектебім'",
+                date: "29 Августа 2022 г.",
+                description: "Әкімжан Айым заняла 1 место в международном конкурсе «Менің мектебім», посвящённом началу учебного года. Конкурс был организован Академией одарённых детей и Международной академией педагогов и интеллектуальных детей. Ученица Назарбаев Интеллектуальной школы города Талдыкорган, 8 «В» класс. Награждена дипломом I степени за творческий вклад и участие. Руководитель проекта — Рахимова Асем Керимбаевна.",
+                image: "assets/images/achievements_students/4.png"
+            },
+            5: {
+                title: "2 место на Республиканской олимпиаде KIO по химии",
+                date: "17 Января 2023 г.",
+                description: "В январе 2023 года Әкімжан Айым заняла II место в республиканской интеллектуальной олимпиаде по химии, организованной платформой KIO.KZ. Олимпиада проводилась среди учеников 8-х классов с целью проверки уровня знаний по предмету. Участие в конкурсе продемонстрировало высокий уровень подготовки и глубокие знания в области химии. По итогам соревнования Айым была награждена дипломом II степени. Подпись и печать заверены организационным комитетом.",
+                image: "assets/images/achievements_students/5.png"
+            },
+            6: {
+                title: "2 место на Республиканской олимпиаде по химии от 'Қазақстан ұстазы'",
+                date: "21 Сентября 2022 г.",
+                description: "Ученица 8 класса Назарбаев Интеллектуальной школы физико-математического направления Әкімжан Айым приняла участие в республиканской дистанционной олимпиаде по предмету 'Химия', организованной платформой 'Қазақстан ұстазы'. Олимпиада проводилась на I уровне сложности и была направлена на выявление знаний и логического мышления учащихся. По итогам конкурса Айым продемонстрировала высокий уровень подготовки, ответив правильно на 87% заданий и набрав 86 баллов, что обеспечило ей диплом II степени.",
+                image: "assets/images/achievements_students/6.png"
+            },
+            7: {
+                title: "2 место на Республиканском конкурсе научных проектов в секции «Техника»",
+                date: "29 Мая 2023 г.",
+                description: "Ученица 9 класса Назарбаев Интеллектуальной школы физико-математического направления города Талдыкорган Русланқызы Жания приняла участие в республиканском конкурсе научных проектов среди школьников, организованном Академией педагогов и юных ученых «ХТмЗБҒА». В секции «Техника» она представила проект на тему «Биопластик жасау және оның экологиядағы рөлі» («Создание биопластика и его роль в экологии»), где подробно рассмотрела экологические аспекты использования альтернативных пластиков. По итогам конкурса Жания заняла II место и была награждена дипломом. Руководителем научной работы выступила Рахимова Асем Керимбаевна.",
+                image: "assets/images/achievements_students/7.png"
+            },
+            8: {
+                title: "2 место на Республиканской олимпиаде по химии от 'Qazaqstan Ustazy'",
+                date: "8 Декабря 2022 г.",
+                description: "Ученица 8 класса Назарбаев Интеллектуальной школы физико-математического направления города Талдыкорган Болатбай Нурикамал приняла участие в республиканской онлайн-олимпиаде по предмету 'Химия', организованной образовательной платформой 'Qazaqstan Ustazy'. Олимпиада проводилась на III уровне сложности и направлена на проверку предметных знаний учащихся. По итогам конкурса Нурикамал ответила правильно на 81% вопросов, что позволило ей набрать 80 баллов и получить диплом II степени",
+                image: "assets/images/achievements_students/8.png"
+            },
+            9: {
+                title: "2 место на Республиканской олимпиаде по химии",
+                date: "8 Декабря 2022 г.",
+                description: "Ученица 8 класса Назарбаев Интеллектуальной школы физико-математического направления Әкімжан Айым приняла участие в республиканской дистанционной олимпиаде по предмету 'Химия', организованной платформой 'Qazaqstan Ustazy'. Олимпиада проводилась на III уровне сложности и была направлена на выявление знаний и логического мышления учащихся. По итогам конкурса Айым продемонстрировала высокий уровень подготовки, ответив правильно на 81% заданий и набрав 80 баллов, что обеспечило ей диплом II степени.",
+                image: "assets/images/achievements_students/9.png"
+            },
+            10: {
+                title: "2 место на Республиканском конкурсе научных проектов в секции «Техника»",
+                date: "29 Мая 2023 г.",
+                description: "Ученица 9 класса Назарбаев Интеллектуальной школы физико-математического направления города Талдыкорган Асқарбай Айым приняла участие в республиканском конкурсе научных проектов среди школьников, организованном Академией педагогов и юных ученых «ХТмЗБҒА». В секции «Техника» она представила проект на тему «Биопластик жасау және оның экологиядағы рөлі» («Создание биопластика и его роль в экологии»), где подробно рассмотрела экологические аспекты использования альтернативных пластиков. По итогам конкурса Айым заняла II место и была награждена дипломом. Руководителем научной работы выступила Рахимова Асем Керимбаевна.",
+                image: "assets/images/achievements_students/10.png"
+            },
+            11: {
+                title: "3 место на Республиканской олимпиаде по химии",
+                date: "8 Декабря 2022 г.",
+                description: "Ученица 8 класса Назарбаев Интеллектуальной школы физико-математического направления Мақсатқызы Инабат приняла участие в республиканской дистанционной олимпиаде по предмету 'Химия', организованной платформой 'Qazaqstan Ustazy'. Олимпиада проводилась на III уровне сложности и была направлена на выявление знаний и логического мышления учащихся. По итогам конкурса Инабат продемонстрировала высокий уровень подготовки, ответив правильно на 74% заданий и набрав 73 баллов, что обеспечило ей диплом III степени.",
+                image: "assets/images/achievements_students/11.png"
+            },
+            12: {
+                title: "3 место на Республиканской олимпиаде по химии",
+                date: "15 Апреля 2023 г.",
+                description: "Ученица 8 класса Назарбаев Интеллектуальной школы физико-математического направления Әкімжан Айым приняла участие в республиканской дистанционной олимпиаде по предмету 'Химия', организованной платформой 'Qazaqstan Ustazy'. Олимпиада проводилась на IV уровне сложности и была направлена на выявление знаний и логического мышления учащихся. По итогам конкурса Айым продемонстрировала высокий уровень подготовки, ответив правильно на 74% заданий и набрав 73 баллов, что обеспечило ей диплом III степени.",
+                image: "assets/images/achievements_students/12.png"
+            },
+            13: {
+                title: "I место на школьной олимпиаде по химии в NIS",
+                date: "2024 г.",
+                description: "Әкімжан Айым, ученица 10 класса Назарбаев Интеллектуальной школы физико-математического направления в городе Талдыкорган, стала победителем школьной олимпиады по химии. Олимпиада проходила в рамках внутреннего этапа соревнований среди учащихся школы, направленных на выявление талантливых и способных учеников. Айым продемонстрировала глубокие знания по предмету, аналитическое мышление и умение решать сложные химические задачи. По итогам олимпиады она была награждена дипломом I степени.",
+                image: "assets/images/achievements_students/13.png"
+            },
+            14: {
+                title: "I место на школьном этапе Юниорской Республиканской олимпиады",
+                date: "2024 г.",
+                description: "Ринатқызы Айшолпан была удостоена диплома I степени на школьном этапе Юниорской Республиканской олимпиады среди учащихся Назарбаев Интеллектуальной школы физико-математического направления города Талдыкорган. Олимпиада проводилась в рамках отбора к сетевому и республиканскому уровням, с целью выявления наиболее сильных учеников по предмету «Химия». Победа в этом этапе свидетельствует о высоком уровне подготовки, аналитических способностях и системных знаниях Айшолпан.",
+                image: "assets/images/achievements_students/14.png"
+            },
+            15: {
+                title: "I место на школьном этапе Юниорской Республиканской олимпиады",
+                date: "2022 г.",
+                description: "Әкімжан Айым была удостоена диплома I степени на школьном этапе Юниорской Республиканской олимпиады среди учащихся Назарбаев Интеллектуальной школы физико-математического направления города Талдыкорган. Олимпиада проводилась в рамках отбора к сетевому и республиканскому уровням, с целью выявления наиболее сильных учеников по предмету «Химия». Победа в этом этапе свидетельствует о высоком уровне подготовки, аналитических способностях и системных знаниях Айым.",
+                image: "assets/images/achievements_students/15.png"
+            },
+            16: {
+                title: "II место на школьной олимпиаде по химии в NIS",
+                date: "2024 г.",
+                description: "Ринатқызы Айшолпан, ученица 8 класса Назарбаев Интеллектуальной школы физико-математического направления в городе Талдыкорган, став серебрянным призером школьной олимпиады по химии. Олимпиада проходила в рамках внутреннего этапа соревнований среди учащихся школы, направленных на выявление талантливых и способных учеников. Айшолпан продемонстрировала глубокие знания по предмету, аналитическое мышление и умение решать сложные химические задачи. По итогам олимпиады она была награждена дипломом II степени.",
+                image: "assets/images/achievements_students/16.png"
+            },
+            17: {
+                title: "II место на олимпиаде OILAY по химии среди шаңыраков",
+                date: "2024 г.",
+                description: "Тұрсынбекқызы Ұлпа приняла участие в олимпиаде OILAY по предмету химии, организованной в рамках внутриклассных и внеклассных мероприятий Назарбаев Интеллектуальной школы г. Талдыкорган. Олимпиада проводилась среди учеников, разделённых на шаңыраки, с целью углублённого изучения предмета и развития соревновательного духа. По итогам конкурса Ұлпа была награждена дипломом II степени, продемонстрировав глубокие знания по предмету, аналитическое мышление и умение решать сложные химические задачи.",
+                image: "assets/images/achievements_students/17.png"
+            },
+            18: {
+                title: "II место на школьном этапе Юниорской Республиканской олимпиады",
+                date: "2024 г.",
+                description: "Нұрақбай Нұрсая была удостоена диплома II степени на школьном этапе Юниорской Республиканской олимпиады среди учащихся Назарбаев Интеллектуальной школы физико-математического направления города Талдыкорган. Олимпиада проводилась в рамках отбора к сетевому и республиканскому уровням, с целью выявления наиболее сильных учеников по предмету «Химия». Победа в этом этапе свидетельствует о высоком уровне подготовки, аналитических способностях и системных знаниях Нұрсаи.",
+                image: "assets/images/achievements_students/18.png"
+            },
+            19: {
+                title: "III место на школьной олимпиаде по химии в NIS",
+                date: "2023 г.",
+                description: "Әкімжан Айым, ученица 9 класса Назарбаев Интеллектуальной школы физико-математического направления в городе Талдыкорган, став бронзовым призером школьной олимпиады по химии. Олимпиада проходила в рамках внутреннего этапа соревнований среди учащихся школы, направленных на выявление талантливых и способных учеников. Айым продемонстрировала глубокие знания по предмету, аналитическое мышление и умение решать сложные химические задачи. По итогам олимпиады она была награждена дипломом III степени.",
+                image: "assets/images/achievements_students/19.png"
+            },
+            20: {
+                title: "III место на школьном фестивале научных проектов",
+                date: "2023 г.",
+                description: "Кенжебек Жәнібек принял участие в школьном фестивале научных проектов, проходившем в Назарбаев Интеллектуальной школе города Талдыкорган. Его исследовательский проект на тему «Химия пәні бойынша есептерді шешудің ең тиімді жолдары» был представлен в секции «Химия» и получил высокую оценку жюри. За актуальность темы, оригинальность подхода и ясность изложения Жәнібек был награждён дипломом III степени.",
+                image: "assets/images/achievements_students/20.png"
+            },
+            21: {
+                title: "III место на школьном этапе Юниорской Республиканской олимпиады",
+                date: "2022 г.",
+                description: "Бурахан Ділназ была удостоена диплома III степени на школьном этапе Юниорской Республиканской олимпиады среди учащихся Назарбаев Интеллектуальной школы физико-математического направления города Талдыкорган. Олимпиада проводилась в рамках отбора к сетевому и республиканскому уровням, с целью выявления наиболее сильных учеников по предмету «Химия». Победа в этом этапе свидетельствует о высоком уровне подготовки, аналитических способностях и системных знаниях Ділназ.",
+                image: "assets/images/achievements_students/21.png"
+            },
+            22: {
+                title: "III место на школьном фестивале научных проектов",
+                date: "2024 г.",
+                description: "Болатбай Нурикамал, учащаяся 9 'В' класса, заняла III место в школьном фестивале научных проектов, проходившем в Назарбаев Интеллектуальной школе города Талдыкорган. Проект был представлен в секции «Химия» и продемонстрировал исследовательские навыки и научный подход ученицы. Достижение отражает высокий интерес и глубокое понимание предмета. По итогам фестиваля Болатбай Нурикамал была награждена дипломом III степени.",
+                image: "assets/images/achievements_students/22.png"
+            },
+            23: {
+                title: "III место на олимпиаде OILAY по химии среди шаңыраков",
+                date: "2024 г.",
+                description: "Әкімжан Айым приняла участие в олимпиаде OILAY по предмету химии, организованной в рамках внутриклассных и внеклассных мероприятий Назарбаев Интеллектуальной школы г. Талдыкорган. Олимпиада проводилась среди учеников, разделённых на шаңыраки, с целью углублённого изучения предмета и развития соревновательного духа. По итогам конкурса Айым была награждена дипломом III степени, продемонстрировав глубокие знания по предмету, аналитическое мышление и умение решать сложные химические задачи.",
+                image: "assets/images/achievements_students/23.png"
+            },
+            24: {
+                title: "III место на школьном фестивале научных проектов",
+                date: "2024 г.",
+                description: "Әкімжан Айым, учащаяся 9 'В' класса, заняла III место в школьном фестивале научных проектов, проходившем в Назарбаев Интеллектуальной школе города Талдыкорган. Проект был представлен в секции «Химия» и продемонстрировал исследовательские навыки и научный подход ученицы. Достижение отражает высокий интерес и глубокое понимание предмета. По итогам фестиваля Әкімжан Айым была награждена дипломом III степени.",
+                image: "assets/images/achievements_students/24.png"
+            },
+            25: {
+                title: "Победа в номинации «Самый глобальный проект» на школьном фестивале научных проектов",
+                date: "2023 г.",
+                description: "В рамках школьного фестиваля научных проектов 2023 года, организованного Назарбаев Интеллектуальной школой города Талдыкорган, ученица Русланқызы Жания представила проект под названием «Биопластик және оның экологиядағы рөлі». Работа была высоко оценена за свою актуальность и вклад в решение глобальных экологических проблем, что принесло ей победу в номинации «Ең жаһандық жоба» (Самый глобальный проект).",
+                image: "assets/images/achievements_students/25.png"
+            },
+            26: {
+                title: "Победа в номинации «Самый глобальный проект» на школьном фестивале научных проектов",
+                date: "2023 г.",
+                description: "В рамках школьного фестиваля научных проектов 2023 года, организованного Назарбаев Интеллектуальной школой города Талдыкорган, ученица Аскарбай Айым представила проект под названием «Биопластик және оның экологиядағы рөлі». Работа была высоко оценена за свою актуальность и вклад в решение глобальных экологических проблем, что принесло ей победу в номинации «Ең жаһандық жоба» (Самый глобальный проект).",
+                image: "assets/images/achievements_students/26.png"
+            },
+            27: {
+                title: "Победа в номинации «Лучший проектный продукт» на школьном фестивале научных проектов",
+                date: "2023 г.",
+                description: "В рамках школьного фестиваля научных проектов 2023 года, организованного Назарбаев Интеллектуальной школой города Талдыкорган, ученица, Қимаділ Асылымай представила научный проект на школьном фестивале научных проектов. Проект под названием «Биологиялық белсенді қоспаның адам ағзасына пайдасы мен зияны» рассматривал влияние биологически активных добавок на здоровье человека. За оригинальность исследования и практическую значимость разработки проект был удостоен специальной награды в номинации «Үздік жобалық өнім» (Лучший проектный продукт).",
+                image: "assets/images/achievements_students/27.png"
+            },
+            t1: {
+                title: "Победа в конкурсе «Лучшая педагогическая идея»",
+                date: "2024 г.",
+                description: "Победа в школьном конкурсе «Үздік педагогикалық идея» («Лучшая педагогическая идея»), организованная Nazarbayev Intellectual Schools. Конкурс был направлен на выявление и поощрение творческих и эффективных педагогических решений, способствующих улучшению учебного процесса.",
+                image: "assets/images/achievements_apai/1.jpg",    
+            },
+            t2: {
+                title: "Прохождение IELTS (Academic) на уровне B1",
+                date: "25 Ноября 2023",
+                description: "Успешная сдача международного экзамена по английскому языку IELTS в академическом модуле. Общий балл составил 4.5, что соответствует уровню B1 по общеевропейской шкале (CEFR). Результаты по секциям: Listening — 4.5, Reading — 3.5, Writing — 5.0, Speaking — 5.5. Сертификат выдан официальным аккредитованным центром IDP IELTS (KZ005) и подтверждён валидирующей печатью.",
+                image: "assets/images/achievements_apai/2.jpg",    
+            },
+            t3: {
+                title: "Благодарственное письмо от педагогического коллектива НИШ",
+                date: "2023 г.",
+                description: "В 2023 году педагогическим коллективом Назарбаев Интеллектуальной школы физико-математического направления города Талдыкорган было вручено благодарственное письмо в знак признания вклада в формирование успешного и думающего поколения. Отмечены высокая профессиональная стойкость, педагогическое мастерство, личная преданность делу и активное участие в воспитании и обучении учащихся. Подчёркнута важная роль в развитии самостоятельного мышления и интереса к предмету среди учеников.",
+                image: "assets/images/achievements_apai/3.png",    
+            },
+            t4: {
+                title: "Благодарственное письмо за участие в работе жюри областного этапа республиканской олимпиады",
+                date: "2024 г.",
+                description: "За активное участие в работе жюри III (областного) этапа республиканской олимпиады среди учащихся 9–11(12) классов по общеобразовательным предметам было вручено благодарственное письмо от Управления образования Жетысуской области. Отмечены высокий профессионализм, экспертные знания и практический опыт, внесшие значительный вклад в качественное проведение мероприятия.",
+                image: "assets/images/achievements_apai/4.png",    
+            },
+            t5: {
+                title: "Благодарственное письмо от Управления образования г. Алматы",
+                date: "2020 г.",
+                description: "В 2020 году по случаю профессионального праздника — Дня учителя — было вручено благодарственное письмо от Управления образования города Алматы. В письме выражена особая признательность за вклад в формирование интеллектуальной среды, преданность делу и инициативность. Были пожеланы крепкое здоровье и успех в реализации будущих начинаний.",
+                image: "assets/images/achievements_apai/5.png",    
+            },
+            t6: {
+                title: "Благодарственное письмо за участие в волонтёрской программе",
+                date: "2023 г.",
+                description: "За проявление высокого уровеня профессионализма, ответственности и заботы о детях из школы им. Е. Сыкымова была награждён благодарственным письмом. Волонтёрская деятельность в роли учителя способствовала созданию благоприятных условий для роста и развития учеников, а также внесла вклад в построение лучшего мира. Благодарность была выражена руководством Назарбаев Интеллектуальной Школы в Талдыкоргане.",
+                image: "assets/images/achievements_apai/6.jpg",    
+            },
+            t7: {
+                title: "Благодарственное письмо за участие в августовской республиканской педагогической конференции",
+                date: "18 Августа 2023 г.",
+                description: "В городе Талдыкорган в рамках республиканской августовской конференции педагогических работников было вручено благодарственное письмо за активное участие в работе предметной секции. Мероприятие проводилось Центром педагогического мастерства и Назарбаев Интеллектуальными школами с целью повышения качества образования. Отмечен вклад в распространение лучших практик и высокий уровень профессионализма.",
+                image: "assets/images/achievements_apai/7.jpg",    
+            },
+            t8: {
+                title: "Прохождение тренинга по подготовке тренеров программы «Крепкая семья»",
+                date: "12-15 Августа 2019 г.",
+                description: "В городе Алматы было пройдено обучение по подготовке тренеров (ToT) международной программы «Крепкая семья» (SFP 10–14) для родителей и их детей в возрасте от 10 до 14 лет. Тренинг был организован в рамках Под-программы 3 Региональной программы Управления ООН по наркотикам и преступности (UNODC) для Афганистана и соседних стран, при участии Oxford Brookes University и при поддержке Финляндии. Обучение проводилось под руководством международных экспертов, и направлено на развитие устойчивых семейных связей и профилактику асоциального поведения среди подростков.",
+                image: "assets/images/achievements_apai/8.jpg",    
+            },
+            t9: {
+                title: "Победа на республиканском конкурсе «Үздік педагог портфолиосы – 2021»",
+                date: "2021 г.",
+                description: "В рамках мероприятий, приуроченных к 30-летию Независимости Республики Казахстан, приняла участие в республиканском конкурсе «Үздік педагог портфолиосы – 2021», организованном с целью широкой популяризации программы «Тәуелсіздік бәрінен қымбат». За высокий профессионализм и качественно подготовленное портфолио была награждёна дипломом I степени.",
+                image: "assets/images/achievements_apai/9.jpg",    
+            },
+            t10: {
+                title: "Благодарность за работу на платформе Daryn.online в период ЧП",
+                date: "",
+                description: "Благодарственное письмо от республиканской образовательной платформы Daryn.online при поддержке Министерства образования и науки Республики Казахстан. В период чрезвычайного положения я внесла значительный вклад в дистанционное обучение, обеспечив школьников качественным и современным образованием. Мои усилия помогли адаптировать образовательный процесс к новым условиям и сохранить высокий уровень учебной подготовки подрастающего поколения.",
+                image: "assets/images/achievements_apai/10.jpg",    
+            },
+            t11: {
+                title: "Благодарность от администрации Назарбаев Интеллектуальной школы г. Алматы",
+                date: "2019 г.",
+                description: "Была отмечена благодарственным письмом от администрации Назарбаев Интеллектуальной школы физико-математического направления в городе Алматы за активное участие в общественной жизни школы. Особо подчеркнут вклад в организацию различных мероприятий и инициатив, способствующих развитию школьного сообщества.",
+                image: "assets/images/achievements_apai/11.jpg",    
+            },
+            t12: {
+                title: "Победа в сетевом исследовательском конкурсе среди учителей NIS",
+                date: "2024 г.",
+                description: "Была удостоена дипломом победителя в сетевом исследовательском конкурсе «Оқушылардың негізгі құзыреттіліктерін дамыту» («Развитие ключевых компетенций учащихся») среди преподавателей Назарбаев Интеллектуальных школ. Награда вручена за вклад в развитие исследовательской культуры в преподавании химии и продвижение активных методов обучения.",
+                image: "assets/images/achievements_apai/12.jpg",    
+            },
+            t13: {
+                title: "Победа на Республиканской олимпиаде по химии среди учителей",
+                date: "Декабрь 2023 г.",
+                description: "Заняла I место на Республиканской олимпиаде по химии среди учителей, приуроченной ко Дню работников образования. Олимпиада проводилась дистанционно и собрала лучших специалистов со всех регионов страны. Победа была одержана в номинации по химии, что свидетельствует о моем высоком профессионализме и моей предметной подготовке",
+                image: "assets/images/achievements_apai/13.jpg",    
+            },
+            t14: {
+                title: "Благодарность за участие в конкурсе «Әрбір шәкірт — бір жұлдыз»",
+                date: "2024 г.",
+                description: "Приняла участие в конкурсе «Әрбір шәкірт — бір жұлдыз», организованном с целью повышения эстетического воспитания, укрепления связи между учителем и учеником, а также формирования патриотического и организаторского духа. За активное участие и вклад в развитие художественного восприятия обучающихся выражена благодарность от администрации Назарбаев Интеллектуальной школы г. Талдыкорган.",
+                image: "assets/images/achievements_apai/14.jpg",    
+            },
+            t15: {
+                title: "II место на Республиканской олимпиаде по химии от Daryn.online",
+                date: "Январь 2023 г.",
+                description: "На Республиканской предметной олимпиаде по химии, организованной образовательной платформой Daryn.online для педагогов, было занято II место. Олимпиада прошла в онлайн-формате в январе 2023 года и охватывала широкий круг профессиональных знаний по химии.",
+                image: "assets/images/achievements_apai/15.jpg",    
+            },
+            t16: {
+                title: "II место на Республиканской олимпиаде по химии для учителей",
+                date: "21 Сентября 2022 г.",
+                description: "На Республиканской олимпиаде по химии для педагогов III уровня сложности был достигнут высокий результат — 81% правильных ответов и 80 баллов из 100 возможных. За успешное участие и демонстрацию высокого уровня предметных знаний был присуждён диплом II степени.",
+                image: "assets/images/achievements_apai/16.jpg",    
+            },
+            t17: {
+                title: "Благодарственное письмо за участие в программе «Берік отбасы»",
+                date: "2023-2024 г.",
+                description: "В 2023–2024 учебном году была успешно организована седьмая волна школьной программы «Берік отбасы», направленной на улучшение взаимоотношений подростков с родителями и снижение влияния негативных семейных факторов. Участие и вклад в реализацию этой инициативы были отмечены благодарственным письмом от Назарбаев Интеллектуальной школы города Талдыкорган.",
+                image: "assets/images/achievements_apai/17.jpg",    
+            },
+            t18: {
+                title: "Удостоверение, подтверждающее подготовку победителей международной олимпиады",
+                date: "2020 г.",
+                description: "Приняла активное участие в подготовке учащихся к международной дистанционной олимпиаде «XXI ғасыр оқушысы», организованной порталом UCHITELYA.KZ. По итогам олимпиады её ученики показали высокие результаты и стали победителями. За профессиональный вклад и педагогическое мастерство ей был выдан соответствующий сертификат.",
+                image: "assets/images/achievements_apai/18.png",    
+            },
+            t19: {
+                title: "II место на Республиканской дистанционной олимпиаде по химии для учителей",
+                date: "14 Апреля 2023 г.",
+                description: "Приняла участие в IV уровне сложности Республиканской дистанционной олимпиаде по химии, организованной «Qazaqstan ustazy». По результатам олимпиады было дано 87% верных ответов и набрано 86 баллов, что обеспечило почётное II место.",
+                image: "assets/images/achievements_apai/19.jpg",    
+            },
+            t20: {
+                title: "III место на Республиканской интеллектуальной олимпиаде KIO по химии",
+                date: "17 Января 2023 г.",
+                description: "Была удостоена III степени на Республиканской интеллектуальной олимпиаде по химии, организованной платформой KIO.KZ. Олимпиада направлена на повышение квалификации преподавателей путём проверки их профессиональных знаний. Данный результат подтверждает высокий уровень подготовки и стремление к профессиональному развитию.",
+                image: "assets/images/achievements_apai/20.jpg",    
+            },
+            t21: {
+                title: "Благодарность за активное участие в библиотечной деятельности",
+                date: "25 Апреля 2019 г.",
+                description: "Была награждена благодарственным письмом за проявленную любовь к книгам, активное участие в жизни школьной библиотеки и вклад в её развитие. Также отмечена роль, как педагога-организатора и руководителя шаңырака «Үш қоңыр», в рамках которого успешно провела ряд мероприятий.",
+                image: "assets/images/achievements_apai/21.jpg",    
+            },
+            t22: {
+                title: "Организация сессий в рамках программы «Тату отбасы»",
+                date: "21 Октября - 2 Ноября 2019 г.",
+                description: "Была организована и проведена серия сессий в рамках программы «Тату отбасы» среди учащихся 7 «В» класса. Программа направлена на развитие семейных ценностей, улучшение коммуникации между детьми и родителями, а также формирование здоровой атмосферы в школьной среде. Работа включала планирование и проведение тематических встреч, активностей и дискуссий, способствовавших формированию позитивных моделей поведения. За вклад в реализацию данной программы был выдан соответствующий сертификат.",
+                image: "assets/images/achievements_apai/22.png",    
+            },
+            t23: {
+                title: "Участие в мини-конференции по обмену педагогическим опытом",
+                date: "10 Июня 2019 г.",
+                description: "В городе Алматы состоялась мини-конференция в рамках программы по распространению педагогического опыта Назарбаев Интеллектуальных школ. В рамках мероприятия был представлен личный педагогический опыт, направленный на повышение качества образования и развитие инновационных подходов в обучении. Участие в конференции позволило поделиться результатами собственной практики, а также внести вклад в развитие профессионального сообщества.",
+                image: "assets/images/achievements_apai/23.png",    
+            },
+            t24: {
+                title: "Награда в номинации «Лучшее исполнение песни» на поэтическом вечере",
+                date: "2019 г.",
+                description: "В Назарбаев Интеллектуальной школе физико-математического направления города Алматы прошёл поэтический вечер, приуроченный ко дню рождения казахского поэта Мукагали Макатаева. Мероприятие под названием «Поэзия, менімен егіз бе едің?» собрало участников, проявивших творческие способности. В рамках вечера была отмечена в номинации «Лучшее исполнение песни» за выразительное и эмоциональное музыкальное выступление. Данное участие способствовало развитию творческого потенциала и культурной самореализации.",
+                image: "assets/images/achievements_apai/24.jpg",    
+            }
+
+        };
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, {
+                threshold: 0.1
+            });
+            
+            document.querySelectorAll('.animate-on-scroll').forEach(element => {
+                observer.observe(element);
+            });
+            
+            const achievementCards = document.querySelectorAll('.achievement-card');
+            const modal = document.getElementById('achievementModal');
+            const modalImg = document.getElementById('modalImg');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalDate = document.getElementById('modalDate');
+            const modalDescription = document.getElementById('modalDescription');
+            const closeModal = document.querySelector('.close-modal');
+            
+            achievementCards.forEach(card => {
+                card.addEventListener('click', function() {
+                    const id = this.getAttribute('data-id');
+                    const achievement = achievementsData[id];
+                    
+                    if (achievement) {
+                        modalImg.src = achievement.image;
+                        modalTitle.textContent = achievement.title;
+                        modalDate.textContent = achievement.date;
+                        modalDescription.textContent = achievement.description;
+                        
+                        documentsContainer.innerHTML = '';
+                        
+                        
+                        modal.style.display = 'block';
+                        document.body.style.overflow = 'hidden';
+                    }
+                });
+            });
+            
+            closeModal.addEventListener('click', function() {
+                modal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            });
+            
+            window.addEventListener('click', function(event) {
+                if (event.target === modal) {
+                    modal.style.display = 'none';
+                    document.body.style.overflow = 'auto';
+                }
+            });
+            const allCarousels = document.querySelectorAll('.video-tiktok-container');
+
+            allCarousels.forEach(container => {
+                container.firstVideoHasPlayed = false;
+
+                const videoItems    = container.querySelectorAll('.video-tiktok-item');
+                const indicatorDots = container.querySelectorAll('.indicator-dot');
+                const carousel      = container.querySelector('.videos-carousel');
+                const prevButton    = container.querySelector('.video-nav.prev');
+                const nextButton    = container.querySelector('.video-nav.next');
+
+                let currentVideoIndex = 0;
+                let hideControlsTimer;
+                let autoPlayInterval;
+
+                const localVideoSrcs = Array.from(videoItems).map(item => {
+                return item.getAttribute('data-src');
+                });
+
+                videoItems.forEach(item => {
+                const playerDiv = item.querySelector('.video-player');
+                if (playerDiv) playerDiv.innerHTML = '';
+                });
+
+                function renderVideo(itemIndex) {
+                const src = localVideoSrcs[itemIndex];
+                if (!src) return;
+
+                const item = videoItems[itemIndex];
+                const playerDiv = item.querySelector('.video-player');
+                playerDiv.innerHTML = '';
+
+                const videoEl = document.createElement('video');
+                videoEl.src = src;
+                videoEl.playsInline = true;
+                videoEl.loop = true;
+                videoEl.style.width = '100%';
+                videoEl.style.height = '100%';
+                videoEl.style.objectFit = 'contain';
+                videoEl.style.background = 'black';
+                videoEl.style.display = 'block';
+
+                const isFirst = (itemIndex === 0);
+                const firstPlayed = container.firstVideoHasPlayed;
+
+                if (isFirst && !firstPlayed) {
+                    videoEl.muted = true;
+                } else {
+                    videoEl.muted = false;
+                    videoEl.setAttribute('autoplay', '');
+                    videoEl.play().catch(() => {});
+                }
+
+                videoEl.addEventListener('click', function() {
+                    if (videoEl.paused) {
+                    if (isFirst && !container.firstVideoHasPlayed) {
+                        container.firstVideoHasPlayed = true;
+                        videoEl.muted = false;
+                    }
+                    videoEl.play().catch(() => {});
+                    } else {
+                    videoEl.pause();
+                    }
+                });
+
+                playerDiv.appendChild(videoEl);
+                }
+
+                function stopAllVideos() {
+                videoItems.forEach(item => {
+                    const playerDiv = item.querySelector('.video-player');
+                    if (playerDiv) playerDiv.innerHTML = '';
+                });
+                }
+
+                function activateVideo(index) {
+                stopAllVideos();
+
+                videoItems.forEach(item => item.classList.remove('active'));
+                videoItems[index].classList.add('active');
+
+                renderVideo(index);
+
+                indicatorDots.forEach(dot => dot.classList.remove('active'));
+                indicatorDots[index].classList.add('active');
+
+                carousel.style.transform = `translateX(-${index * 100}%)`;
+
+                currentVideoIndex = index;
+                resetHideTimer();
+                }
+
+                function resetHideTimer() {
+                clearTimeout(hideControlsTimer);
+                prevButton.style.opacity = '1';
+                nextButton.style.opacity = '1';
+
+                hideControlsTimer = setTimeout(() => {
+                    if (!container.matches(':hover')) {
+                    prevButton.style.opacity = '0';
+                    nextButton.style.opacity = '0';
+                    }
+                }, 3000);
+                }
+                function showControls() {
+                prevButton.style.opacity = '1';
+                nextButton.style.opacity = '1';
+                resetHideTimer();
+                }
+
+                prevButton.addEventListener('click', () => {
+                const prevIndex = (currentVideoIndex - 1 + videoItems.length) % videoItems.length;
+                activateVideo(prevIndex);
+                });
+                nextButton.addEventListener('click', () => {
+                const nextIndex = (currentVideoIndex + 1) % videoItems.length;
+                activateVideo(nextIndex);
+                });
+
+                indicatorDots.forEach(dot => {
+                dot.addEventListener('click', function() {
+                    const idx = parseInt(this.getAttribute('data-index'), 10);
+                    activateVideo(idx);
+                });
+                });
+
+                container.addEventListener('mousemove', showControls);
+                container.addEventListener('touchstart', showControls);
+
+                function startAutoPlay() {
+                autoPlayInterval = setInterval(() => {
+                    const nextIndex = (currentVideoIndex + 1) % videoItems.length;
+                    activateVideo(nextIndex);
+                }, 10000000);
+                }
+                function stopAutoPlay() {
+                clearInterval(autoPlayInterval);
+                }
+
+                container.addEventListener('mousedown', stopAutoPlay);
+                container.addEventListener('touchstart', stopAutoPlay);
+                container.addEventListener('mouseenter', stopAutoPlay);
+                container.addEventListener('mouseleave', () => {
+                setTimeout(startAutoPlay, 10000000);
+                });
+
+                stopAllVideos();
+                activateVideo(0);
+                startAutoPlay();
+            });
+
+            const videoCards = document.querySelectorAll('.videos-grid2 .video-card2');
+            if (videoCards.length) {
+                const observerOptions = {
+                    root: null,
+                    rootMargin: '0px',
+                    threshold: 0.1
+                };
+                const observer = new IntersectionObserver((entries, obs) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('visible');
+                            obs.unobserve(entry.target);
+                        }
+                    });
+                }, observerOptions);
+                videoCards.forEach(card => observer.observe(card));
+            }
+            
+            const flags = document.querySelectorAll('.language-flag');
+            
+            flags.forEach(flag => {
+                flag.addEventListener('click', function() {
+                    const lang = this.getAttribute('data-lang');
+                    
+                    flags.forEach(f => f.classList.remove('active'));
+                    
+                    this.classList.add('active');
+                    
+                    switch(lang) {
+                        case 'ru':
+                            window.location.href = 'index.html';
+                            break;
+                        case 'en':
+                            window.location.href = 'index_en.html';
+                            break;
+                        case 'kz':
+                            window.location.href = 'index_kz.html';
+                            break;
+                    }
+                });
+            });
+            
+            const currentLang = 'ru';
+            
+            flags.forEach(flag => {
+                if (flag.getAttribute('data-lang') === currentLang) {
+                    flag.classList.add('active');
+                } else {
+                    flag.classList.remove('active');
+                }
+            });
+    });
+    </script>
+</body>
+</html>
